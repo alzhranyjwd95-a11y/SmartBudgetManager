@@ -55,8 +55,8 @@ public class NavigationMenu {
         addComingSoon(activity, menu, popup,
                 "💰   Salary Distribution");
 
-        addComingSoon(activity, menu, popup,
-                "🧾   Expense Recording");
+        addItem(activity, menu, popup, "🧾   Expense Recording",
+                ExpenseRecordingActivity.class);
 
         addComingSoon(activity, menu, popup,
                 "📊   Dashboard");

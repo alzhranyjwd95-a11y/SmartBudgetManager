@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expense_back">Back</string>
+    <string name="expense_title">Add Expense</string>
+    <string name="expense_amount">Amount (SAR)</string>
+    <string name="expense_description">Description</string>
+    <string name="expense_location">Location (optional)</string>
+    <string name="expense_category">Category</string>
+    <string name="expense_date">Date</string>
+    <string name="expense_save">Save Expense</string>
+    <string name="expense_invalid_amount">Enter a positive amount with up to two decimal places.</string>
+    <string name="expense_preview">Expense details validated. Saving will be available in the next stage.</string>
+</resources>

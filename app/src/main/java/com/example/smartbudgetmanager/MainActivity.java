@@ -75,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Add Expense
         findViewById(R.id.btnAddExpense).setOnClickListener(v ->
-                showMessage("Expense Recording screen is coming soon"));
+                startActivity(new Intent(this, ExpenseRecordingActivity.class)));
 
         // Dashboard
         findViewById(R.id.btnDashboard).setOnClickListener(v ->
