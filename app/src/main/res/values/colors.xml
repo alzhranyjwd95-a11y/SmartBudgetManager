@@ -1,5 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Default Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand Colors -->
+    <color name="primary">#7654A8</color>
+    <color name="primary_dark">#5D3D8C</color>
+    <color name="primary_light">#F4EDFB</color>
+
+    <!-- Background and Surface Colors -->
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#F5F3FB</color>
+    <color name="card_border">#EAEAEA</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#302B36</color>
+    <color name="text_secondary">#706B76</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Financial Status Colors -->
+    <color name="income_green">#42835C</color>
+    <color name="income_light">#DCEFE4</color>
+    <color name="expense_red">#B76576</color>
+    <color name="expense_light">#F9E0E5</color>
+    <color name="warning">#D99A32</color>
+
+    <!-- Progress Bar Colors -->
+    <color name="progress_track">#A58BCB</color>
+    <color name="progress_fill">#E6D8FF</color>
+
+    <!-- Category Colors -->
+    <color name="category_food">#FFF0D9</color>
+    <color name="category_transportation">#E1EDFC</color>
+    <color name="category_shopping">#FCE3ED</color>
+    <color name="category_bills">#E0F0E5</color>
+    <color name="category_entertainment">#EAE2FA</color>
+    <color name="category_health">#F0F5ED</color>
+
 </resources>
