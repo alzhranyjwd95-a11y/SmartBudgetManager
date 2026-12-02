@@ -19,7 +19,6 @@
         android:gravity="center"
         android:orientation="horizontal">
 
-        <!-- Home -->
         <LinearLayout
             android:id="@+id/navHome"
             android:layout_width="0dp"
@@ -46,10 +45,8 @@
                 android:textColor="@color/primary"
                 android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
-        <!-- Dashboard -->
         <LinearLayout
             android:id="@+id/navDashboard"
             android:layout_width="0dp"
@@ -75,10 +72,8 @@
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:text="Dashboard"
                 android:textSize="@dimen/text_caption" />
-
         </LinearLayout>
 
-        <!-- Tips -->
         <LinearLayout
             android:id="@+id/navTips"
             android:layout_width="0dp"
@@ -104,10 +99,8 @@
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:text="Tips"
                 android:textSize="@dimen/text_caption" />
-
         </LinearLayout>
 
-        <!-- Settings -->
         <LinearLayout
             android:id="@+id/navSettings"
             android:layout_width="0dp"
@@ -133,7 +126,6 @@
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:text="Settings"
                 android:textSize="@dimen/text_caption" />
-
         </LinearLayout>
 
     </LinearLayout>
@@ -159,11 +151,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
+                <!-- Menu Button -->
+                <TextView
+                    android:id="@+id/btnMenu"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:gravity="center"
+                    android:text="☰"
+                    android:textColor="@color/primary"
+                    android:textSize="28sp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Open navigation menu" />
+
+                <!-- Header Text -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_toStartOf="@+id/btnNotifications"
-                    android:orientation="vertical">
+                    android:layout_toStartOf="@id/btnNotifications"
+                    android:layout_toEndOf="@id/btnMenu"
+                    android:orientation="vertical"
+                    android:layout_centerVertical="true">
 
                     <TextView
                         style="@style/AppSecondaryText"
@@ -176,11 +187,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Smart Budget" />
-
                 </LinearLayout>
 
+                <!-- Notifications -->
                 <ImageView
-                    android:id="@id/btnNotifications"
+                    android:id="@+id/btnNotifications"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_alignParentEnd="true"
@@ -227,7 +238,6 @@
                             android:src="@drawable/ic_wallet"
                             android:contentDescription="@null"
                             app:tint="@color/progress_fill" />
-
                     </RelativeLayout>
 
                     <TextView
@@ -267,9 +277,7 @@
                         android:text="63% budget remaining"
                         android:textColor="@color/white"
                         android:textSize="@dimen/text_caption" />
-
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Income and Expenses -->
@@ -317,9 +325,7 @@
                             android:layout_height="wrap_content"
                             android:text="SAR 5,000"
                             android:textSize="20sp" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Expenses Card -->
@@ -359,11 +365,8 @@
                             android:layout_height="wrap_content"
                             android:text="SAR 1,850"
                             android:textSize="20sp" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
             <!-- Quick Actions Title -->
@@ -375,7 +378,7 @@
                 android:layout_marginBottom="@dimen/spacing_md"
                 android:text="Quick Actions" />
 
-            <!-- Quick Actions: First Row -->
+            <!-- Quick Actions First Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -421,9 +424,7 @@
                             android:layout_height="wrap_content"
                             android:text="Plan your spending"
                             android:textSize="@dimen/text_caption" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Distribute Salary -->
@@ -465,14 +466,11 @@
                             android:layout_height="wrap_content"
                             android:text="Allocate your income"
                             android:textSize="@dimen/text_caption" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
-            <!-- Quick Actions: Second Row -->
+            <!-- Quick Actions Second Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -519,9 +517,7 @@
                             android:layout_height="wrap_content"
                             android:text="Track your spending"
                             android:textSize="@dimen/text_caption" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Dashboard -->
@@ -563,11 +559,58 @@
                             android:layout_height="wrap_content"
                             android:text="View your insights"
                             android:textSize="@dimen/text_caption" />
-
                     </LinearLayout>
-
                 </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
+            <!-- Quick Actions Third Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal">
+
+                <!-- My Budgets -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnMyBudgets"
+                    style="@style/AppWhiteCard"
+                    android:layout_width="0dp"
+                    android:layout_height="108dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_sm">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_primary"
+                            android:padding="@dimen/spacing_sm"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_wallet" />
+
+                        <TextView
+                            style="@style/AppBodyText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="My Budgets"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            style="@style/AppSecondaryText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="View all budgets"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
             <!-- Financial Tip Card -->
@@ -602,7 +645,6 @@
                             android:layout_marginStart="@dimen/spacing_sm"
                             android:text="Financial Tip of the Day"
                             android:textStyle="bold" />
-
                     </LinearLayout>
 
                     <TextView
@@ -638,15 +680,11 @@
                             android:layout_height="@dimen/icon_small"
                             android:src="@drawable/ic_chevron_right"
                             android:contentDescription="@null" />
-
                     </LinearLayout>
-
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
-
     </ScrollView>
 
 </RelativeLayout>

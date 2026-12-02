@@ -21,6 +21,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".BudgetCreationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MyBudgetsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
