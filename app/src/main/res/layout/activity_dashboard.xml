@@ -2,16 +2,17 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/screen_padding">
 
-        <!-- عنوان الشاشة -->
-        <!-- عنوان الشاشة مع زر القائمة -->
+        <!-- عنوان الشاشة مع زر القائمة وزر ⋮ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,110 +32,193 @@
                 android:background="?attr/selectableItemBackground" />
 
             <TextView
-                android:layout_width="wrap_content"
+                style="@style/AppPageTitle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Dashboard"
-                android:textSize="26sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="Dashboard" />
+
+            <!-- زر قائمة الخيارات (App Bar Menu) -->
+            <TextView
+                android:id="@+id/btnMoreMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="⋮"
+                android:textColor="@color/primary"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
         </LinearLayout>
 
+        <TextView
+            style="@style/AppSecondaryText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Overview of your budget and spending." />
 
         <!-- 1. تقدم الميزانية -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Budget Progress"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <ProgressBar
-            android:id="@+id/progressBudget"
-            style="?android:attr/progressBarStyleHorizontal"
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:max="100"
-            android:progress="60" />
+            android:layout_marginTop="@dimen/section_spacing">
 
-        <TextView
-            android:id="@+id/tvBudgetPercent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="You spent 60% of your budget" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/AppSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Budget Progress" />
+
+                <ProgressBar
+                    android:id="@+id/progressBudget"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/progress_height"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:max="100"
+                    android:progress="60"
+                    android:progressTint="@color/primary"
+                    android:progressBackgroundTint="@color/progress_track" />
+
+                <TextView
+                    android:id="@+id/tvBudgetPercent"
+                    style="@style/AppSecondaryText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="You spent 60% of your budget" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 2. آخر المصاريف -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Recent Expenses"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Food - 50 SAR" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Transportation - 30 SAR" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Shopping - 120 SAR" />
-
-        <!-- 3. أهداف الادخار -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Savings Goals"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <ProgressBar
-            android:id="@+id/progressSavings"
-            style="?android:attr/progressBarStyleHorizontal"
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:max="100"
-            android:progress="40" />
+            android:layout_marginTop="@dimen/spacing_lg">
 
-        <TextView
-            android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/AppSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recent Expenses" />
+
+                <TextView
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="Food - 50 SAR" />
+
+                <TextView
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="Transportation - 30 SAR" />
+
+                <TextView
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="Shopping - 120 SAR" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 3. أهداف الادخار -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AppWhiteCard"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Saved 400 of 1000 SAR" />
+            android:layout_marginTop="@dimen/spacing_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/AppSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Savings Goals" />
+
+                <ProgressBar
+                    android:id="@+id/progressSavings"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/progress_height"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:max="100"
+                    android:progress="40"
+                    android:progressTint="@color/income_green"
+                    android:progressBackgroundTint="@color/progress_track" />
+
+                <TextView
+                    style="@style/AppSecondaryText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="Saved 400 of 1000 SAR" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- 4. التنبيهات -->
-        <TextView
-            android:layout_width="wrap_content"
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AppWhiteCard"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Alerts"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="@dimen/spacing_lg">
 
-        <TextView
-            android:id="@+id/tvAlert"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Warning: you are close to your Shopping budget"
-            android:textColor="#D32F2F" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    style="@style/AppSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Alerts" />
+
+                <TextView
+                    android:id="@+id/tvAlert"
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="Warning: you are close to your Shopping budget"
+                    android:textColor="@color/expense_red" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- زر يفتح الإعدادات -->
         <Button
             android:id="@+id/btnOpenSettings"
+            style="@style/AppPrimaryButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/section_spacing"
             android:text="Settings" />
 
     </LinearLayout>

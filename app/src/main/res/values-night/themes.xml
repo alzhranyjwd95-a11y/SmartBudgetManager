@@ -1,4 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Use the default application theme in night mode. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ثيم الوضع الداكن: يشتغل بس لما Dark Mode يكون ON -->
+    <style name="Base.Theme.SmartBudgetManager"
+        parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+
+        <!-- Background and Surface -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/card_border</item>
+
+        <!-- Text -->
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+
+        <!-- Status Bar -->
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/background</item>
+
+    </style>
+
+    <!-- كروت الصفحة الرئيسية في الوضع الداكن: خلفية داكنة بدل الأبيض -->
+    <style name="AppWhiteCard" parent="AppCard">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeColor">@color/card_border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
 </resources>

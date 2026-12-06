@@ -28,6 +28,10 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.btnMenu).setOnClickListener(v ->
                 NavigationMenu.show(this, v));
 
+        // قائمة الخيارات (App Bar Menu)
+        findViewById(R.id.btnMoreMenu).setOnClickListener(v ->
+                AppBarMenu.show(this, v));
+
         // زر يفتح شاشة الإعدادات
         Button btnOpenSettings = findViewById(R.id.btnOpenSettings);
         btnOpenSettings.setOnClickListener(new View.OnClickListener() {
