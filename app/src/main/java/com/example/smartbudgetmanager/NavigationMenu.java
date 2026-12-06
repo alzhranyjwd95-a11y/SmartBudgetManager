@@ -1,4 +1,3 @@
-
 package com.example.smartbudgetmanager;
 
 import android.app.Activity;
@@ -58,11 +57,12 @@ public class NavigationMenu {
         addItem(activity, menu, popup, "🧾   Expense Recording",
                 ExpenseRecordingActivity.class);
 
-        addComingSoon(activity, menu, popup,
-                "📊   Dashboard");
+        // صفحاتي: Dashboard و Settings
+        addItem(activity, menu, popup, "📊   Dashboard",
+                DashboardActivity.class);
 
-        addComingSoon(activity, menu, popup,
-                "⚙️   Settings");
+        addItem(activity, menu, popup, "⚙️   Settings",
+                SettingsActivity.class);
 
         popup.showAtLocation(
                 activity.getWindow().getDecorView(),

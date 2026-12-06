@@ -24,6 +24,10 @@ public class DashboardActivity extends AppCompatActivity {
             return insets;
         });
 
+        // القائمة الجانبية
+        findViewById(R.id.btnMenu).setOnClickListener(v ->
+                NavigationMenu.show(this, v));
+
         // زر يفتح شاشة الإعدادات
         Button btnOpenSettings = findViewById(R.id.btnOpenSettings);
         btnOpenSettings.setOnClickListener(new View.OnClickListener() {

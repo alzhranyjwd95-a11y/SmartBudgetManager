@@ -78,8 +78,12 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ExpenseRecordingActivity.class)));
 
         // Dashboard
-        findViewById(R.id.btnDashboard).setOnClickListener(v ->
-                showMessage("Dashboard screen is coming soon"));
+        findViewById(R.id.btnDashboard).setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    DashboardActivity.class);
+            startActivity(intent);
+        });
 
         // Financial Tips
         findViewById(R.id.btnExploreTips).setOnClickListener(v ->
@@ -90,16 +94,24 @@ public class MainActivity extends AppCompatActivity {
                 homeScrollView.smoothScrollTo(0, 0));
 
         // Bottom Navigation - Dashboard
-        findViewById(R.id.navDashboard).setOnClickListener(v ->
-                showMessage("Dashboard"));
+        findViewById(R.id.navDashboard).setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    DashboardActivity.class);
+            startActivity(intent);
+        });
 
         // Bottom Navigation - Tips
         findViewById(R.id.navTips).setOnClickListener(v ->
                 showMessage("Financial Tips"));
 
         // Bottom Navigation - Settings
-        findViewById(R.id.navSettings).setOnClickListener(v ->
-                showMessage("Settings"));
+        findViewById(R.id.navSettings).setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SettingsActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void showMessage(String message) {

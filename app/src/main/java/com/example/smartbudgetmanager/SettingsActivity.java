@@ -41,6 +41,10 @@ public class SettingsActivity extends AppCompatActivity {
         swSensors = findViewById(R.id.swSensors);
         btnSave = findViewById(R.id.btnSave);
 
+        // القائمة الجانبية
+        findViewById(R.id.btnMenu).setOnClickListener(v ->
+                NavigationMenu.show(this, v));
+
         // سويتش التنبيهات
         swNotifications.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
