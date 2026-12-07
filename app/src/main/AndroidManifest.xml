@@ -29,20 +29,20 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".BudgetCreationActivity"
             android:exported="false" />
-
         <activity
             android:name=".MyBudgetsActivity"
             android:exported="false" />
-
         <activity
             android:name=".ExpenseRecordingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
+        <activity
+            android:name=".CategoriesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

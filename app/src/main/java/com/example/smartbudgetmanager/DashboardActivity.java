@@ -41,5 +41,9 @@ public class DashboardActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        // زر يفتح شاشة الفئات
+        findViewById(R.id.btnOpenCategories).setOnClickListener(v ->
+                startActivity(new Intent(this, CategoriesActivity.class)));
     }
 }
