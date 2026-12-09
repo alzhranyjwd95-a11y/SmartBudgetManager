@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="24dp">
+
+        <!-- Header: Navigation Menu + Page Title -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/btnMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="☰"
+                android:textColor="#75678F"
+                android:textSize="30sp"
+                android:contentDescription="Open navigation menu"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="48dp"
+                android:text="Salary Distribution"
+                android:textColor="#353044"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <!-- Monthly Income Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="25dp"
+            android:background="@drawable/bg_salary_income">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Monthly Income"
+                android:textColor="#827A91"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvMonthlyIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 5,000"
+                android:textColor="#39334D"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- Allocate Budget -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Allocate Your Budget"
+            android:textColor="#39334D"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="18dp" />
+
+        <!-- Manual and Automatic Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <TextView
+                android:id="@+id/btnManual"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Manual"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_salary_selected"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/btnAutomatic"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:gravity="center"
+                android:text="Automatic"
+                android:textColor="#776D8C"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_salary_unselected"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- Distribution Categories Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Distribution Categories"
+            android:textColor="#39334D"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="14dp" />
+
+        <!-- Allocated Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_salary_allocated">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Allocated"
+                android:textColor="#827A91"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvAllocated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 5,000"
+                android:textColor="#39334D"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- Food -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="🍔"
+                android:textSize="27sp"
+                android:background="#F9EBD7" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Food"
+                android:textColor="#39334D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFoodAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 1,000"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Transportation -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="🚗"
+                android:textSize="27sp"
+                android:background="#E5EDF8" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Transportation"
+                android:textColor="#39334D"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTransportationAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 1,000"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Shopping -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="🛍️"
+                android:textSize="27sp"
+                android:background="#F8E3EE" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Shopping"
+                android:textColor="#39334D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvShoppingAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 700"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Bills -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="🏠"
+                android:textSize="27sp"
+                android:background="#E2F0E5" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Bills"
+                android:textColor="#39334D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBillsAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 1,000"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Entertainment -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="🎮"
+                android:textSize="27sp"
+                android:background="#EAE5F5" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Entertainment"
+                android:textColor="#39334D"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvEntertainmentAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 500"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Health -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="18dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_salary_category">
+
+            <TextView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:text="💊"
+                android:textSize="27sp"
+                android:background="#F8E8D9" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:text="Health"
+                android:textColor="#39334D"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHealthAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAR 800"
+                android:textColor="#75678F"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Save Button -->
+        <TextView
+            android:id="@+id/btnSaveDistribution"
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="Save Distribution"
+            android:textColor="#FFFFFF"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_salary_selected"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+</ScrollView>
