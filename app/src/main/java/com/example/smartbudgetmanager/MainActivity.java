@@ -2,7 +2,7 @@
 package com.example.smartbudgetmanager;
 
 import android.os.Bundle;
-import android.content.Intent;
+
 import android.widget.ScrollView;
 import android.widget.Toast;
 
@@ -54,20 +54,12 @@ public class MainActivity extends AppCompatActivity {
                 showMessage("No new notifications"));
 
         // Create Budget
-        findViewById(R.id.btnCreateBudget).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    BudgetCreationActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.btnCreateBudget).setOnClickListener(v ->
+                NavigationMenu.open(this, BudgetCreationActivity.class));
 
         // My Budgets
-        findViewById(R.id.btnMyBudgets).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    MyBudgetsActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.btnMyBudgets).setOnClickListener(v ->
+                NavigationMenu.open(this, MyBudgetsActivity.class));
 
         // Distribute Salary
         findViewById(R.id.btnDistributeSalary).setOnClickListener(v ->
@@ -75,43 +67,40 @@ public class MainActivity extends AppCompatActivity {
 
         // Add Expense
         findViewById(R.id.btnAddExpense).setOnClickListener(v ->
-                startActivity(new Intent(this, ExpenseRecordingActivity.class)));
+                NavigationMenu.open(this, ExpenseRecordingActivity.class));
 
         // Dashboard
-        findViewById(R.id.btnDashboard).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    DashboardActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.btnDashboard).setOnClickListener(v ->
+                NavigationMenu.open(this, DashboardActivity.class));
 
         // Financial Tips
         findViewById(R.id.btnExploreTips).setOnClickListener(v ->
-                showMessage("Financial Tips"));
+                showTips());
 
         // Bottom Navigation - Home
         findViewById(R.id.navHome).setOnClickListener(v ->
                 homeScrollView.smoothScrollTo(0, 0));
 
         // Bottom Navigation - Dashboard
-        findViewById(R.id.navDashboard).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    DashboardActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.navDashboard).setOnClickListener(v ->
+                NavigationMenu.open(this, DashboardActivity.class));
 
         // Bottom Navigation - Tips
         findViewById(R.id.navTips).setOnClickListener(v ->
-                showMessage("Financial Tips"));
+                showTips());
 
         // Bottom Navigation - Settings
-        findViewById(R.id.navSettings).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    SettingsActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.navSettings).setOnClickListener(v ->
+                NavigationMenu.open(this, SettingsActivity.class));
+    }
+
+    private void showTips() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Financial Tips")
+                .setMessage("Set a monthly spending limit for each category. Review your dashboard "
+                        + "regularly and adjust planned amounts when your spending changes.")
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void showMessage(String message) {

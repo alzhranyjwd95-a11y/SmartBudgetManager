@@ -61,8 +61,7 @@ public class AppBarMenu {
 
                 // 3. Reports
                 else if (id == R.id.menuReports) {
-                    Toast.makeText(activity, "Reports: coming soon",
-                            Toast.LENGTH_SHORT).show();
+                    NavigationMenu.open(activity, DashboardActivity.class);
                     return true;
                 }
 
