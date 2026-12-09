@@ -92,11 +92,16 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
                 label.setPaddingRelative(padding, 0, padding, 0);
                 label.setGravity(android.view.Gravity.CENTER_VERTICAL);
                 label.setTextColor(getColor(R.color.text_primary));
-                try {
-                    label.setBackgroundColor(android.graphics.Color.parseColor(categories.get(position).getColor()));
-                } catch (IllegalArgumentException | NullPointerException ignored) {
-                    label.setBackgroundColor(getColor(R.color.primary_light));
+                String color = categories.get(position).getColor();
+                int background = getColor(R.color.primary_light);
+                if (color != null && !color.trim().isEmpty()) {
+                    try {
+                        background = android.graphics.Color.parseColor(color.trim());
+                    } catch (IllegalArgumentException ignored) {
+                        // Some saved categories do not have a valid custom color.
+                    }
                 }
+                label.setBackgroundColor(background);
                 return label;
             }
         });
