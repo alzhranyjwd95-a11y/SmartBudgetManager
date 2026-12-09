@@ -9,5 +9,4 @@
     <string name="expense_date">Date</string>
     <string name="expense_save">Save Expense</string>
     <string name="expense_invalid_amount">Enter a positive amount with up to two decimal places.</string>
-    <string name="expense_preview">Expense details validated. Saving will be available in the next stage.</string>
 </resources>

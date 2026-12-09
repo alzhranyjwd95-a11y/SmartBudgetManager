@@ -87,7 +87,6 @@
                     android:layout_height="@dimen/progress_height"
                     android:layout_marginTop="@dimen/spacing_md"
                     android:max="100"
-                    android:progress="60"
                     android:progressTint="@color/primary"
                     android:progressBackgroundTint="@color/progress_track" />
 
@@ -96,8 +95,14 @@
                     style="@style/AppSecondaryText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:text="You spent 60% of your budget" />
+                    android:layout_marginTop="@dimen/spacing_sm" />
+
+                <TextView
+                    android:id="@+id/tvCategorySpending"
+                    style="@style/AppBodyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -121,25 +126,11 @@
                     android:text="Recent Expenses" />
 
                 <TextView
+                    android:id="@+id/tvRecentExpenses"
                     style="@style/AppBodyText"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:text="Food - 50 SAR" />
-
-                <TextView
-                    style="@style/AppBodyText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="Transportation - 30 SAR" />
-
-                <TextView
-                    style="@style/AppBodyText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="Shopping - 120 SAR" />
+                    android:layout_marginTop="@dimen/spacing_md" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -207,7 +198,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:text="Warning: you are close to your Shopping budget"
                     android:textColor="@color/expense_red" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

@@ -19,6 +19,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.text.DateFormat;
 import java.util.Calendar;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
+import java.math.BigDecimal;
+import android.database.sqlite.SQLiteException;
+import androidx.appcompat.app.AlertDialog;
 
 public class ExpenseRecordingActivity extends AppCompatActivity {
     private final Calendar expenseDate = Calendar.getInstance();
@@ -47,13 +53,28 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
         findViewById(R.id.expenseBack).setOnClickListener(view -> finish());
 
         Spinner category = findViewById(R.id.expenseCategory);
-        category.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item,
-                new String[]{"🍔  Food", "🚗  Transportation", "🛍️  Shopping",
-                        "🏠  Bills", "🎮  Entertainment", "💊  Health"}) {
-            private final int[] colors = {R.color.category_food, R.color.category_transportation,
-                    R.color.category_shopping, R.color.category_bills,
-                    R.color.category_entertainment, R.color.category_health};
-
+        List<BudgetCategory> categories;
+        try (ExpenseStore store = new ExpenseStore(this)) {
+            categories = store.getAllCategories();
+        }
+        String[] names = {"Food", "Transportation", "Shopping", "Bills", "Entertainment", "Health"};
+        String[] icons = {"🍔", "🚗", "🛍️", "🏠", "🎮", "💊"};
+        int[] colors = {R.color.category_food, R.color.category_transportation,
+                R.color.category_shopping, R.color.category_bills,
+                R.color.category_entertainment, R.color.category_health};
+        for (int i = 0; i < names.length; i++) {
+            final String name = names[i];
+            if (categories.stream().noneMatch(item -> name.equalsIgnoreCase(item.getName()))) {
+                categories.add(new BudgetCategory(name, 0, 0, icons[i],
+                        String.format(java.util.Locale.ROOT, "#%08X", getColor(colors[i]))));
+            }
+        }
+        List<String> labels = new ArrayList<>();
+        for (BudgetCategory item : categories) {
+            String icon = item.getIcon();
+            labels.add(icon == null || icon.isEmpty() ? item.getName() : icon + "  " + item.getName());
+        }
+        category.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, labels) {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
                 return styleCategory(super.getView(position, convertView, parent), position);
@@ -71,13 +92,17 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
                 label.setPaddingRelative(padding, 0, padding, 0);
                 label.setGravity(android.view.Gravity.CENTER_VERTICAL);
                 label.setTextColor(getColor(R.color.text_primary));
-                label.setBackgroundColor(getColor(colors[position]));
+                try {
+                    label.setBackgroundColor(android.graphics.Color.parseColor(categories.get(position).getColor()));
+                } catch (IllegalArgumentException | NullPointerException ignored) {
+                    label.setBackgroundColor(getColor(R.color.primary_light));
+                }
                 return label;
             }
         });
 
         EditText amount = findViewById(R.id.expenseAmount);
-        findViewById(R.id.expenseSave).setOnClickListener(view -> validate(amount));
+        findViewById(R.id.expenseSave).setOnClickListener(view -> save(amount, categories.get(category.getSelectedItemPosition())));
     }
 
     @Override
@@ -99,7 +124,7 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
         dateButton.setText(DateFormat.getDateInstance(DateFormat.MEDIUM).format(expenseDate.getTime()));
     }
 
-    private void validate(EditText amount) {
+    private void save(EditText amount, BudgetCategory category) {
         String value = amount.getText().toString().trim().replace(',', '.').replace('٫', '.');
         if (!value.matches("\\p{Nd}+(?:\\.\\p{Nd}{1,2})?")
                 || new java.math.BigDecimal(value).signum() <= 0) {
@@ -108,6 +133,37 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this, R.string.expense_preview, Toast.LENGTH_SHORT).show();
+        long minor;
+        try {
+            minor = new BigDecimal(value).movePointRight(2).longValueExact();
+            if (minor > 100_000_000_000L) {
+                throw new ArithmeticException();
+            }
+        } catch (ArithmeticException exception) {
+            amount.setError("Enter an amount up to SAR 1,000,000,000.");
+            return;
+        }
+        String date = LocalDate.of(expenseDate.get(Calendar.YEAR),
+                expenseDate.get(Calendar.MONTH) + 1, expenseDate.get(Calendar.DAY_OF_MONTH)).toString();
+        EditText description = findViewById(R.id.expenseDescription);
+        EditText location = findViewById(R.id.expenseLocation);
+        String warning;
+        try (ExpenseStore store = new ExpenseStore(this)) {
+            warning = store.save(category, minor, date, description.getText().toString().trim(),
+                    location.getText().toString().trim());
+        } catch (SQLiteException exception) {
+            Toast.makeText(this, "Could not save the expense.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (warning == null) {
+            Toast.makeText(this, "Expense saved", Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            findViewById(R.id.expenseSave).setEnabled(false);
+            AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Expense saved")
+                    .setMessage(warning).setPositiveButton(android.R.string.ok, null).create();
+            dialog.setOnDismissListener(ignored -> finish());
+            dialog.show();
+        }
     }
 }

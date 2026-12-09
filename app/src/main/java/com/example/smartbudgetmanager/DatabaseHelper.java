@@ -13,7 +13,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // اسم قاعدة البيانات ورقم النسخة
     private static final String DATABASE_NAME = "SmartBudgetDB";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -53,15 +53,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_INCOME_TABLE);
         db.execSQL(CREATE_CATEGORIES_TABLE);
         db.execSQL(CREATE_DISTRIBUTION_TABLE);
+        ExpenseStore.createTables(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // نحذف الجداول القديمة ونسويها من جديد
-        db.execSQL("DROP TABLE IF EXISTS income");
-        db.execSQL("DROP TABLE IF EXISTS budget_categories");
-        db.execSQL("DROP TABLE IF EXISTS salary_distribution");
-        this.onCreate(db);
+        if (oldVersion < 2) {
+            ExpenseStore.createTables(db);
+        }
     }
 
     // ===== دوال جدول الفئات =====
