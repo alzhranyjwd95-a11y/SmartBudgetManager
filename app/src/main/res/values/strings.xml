@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">SmartBudgetManager</string>
+    <string-array name="currencies">
+        <item>SAR</item>
+        <item>USD</item>
+        <item>EUR</item>
+    </string-array>
+    <string name="expense_invalid_amount">Please enter a valid amount</string>
+    <string name="expense_back">Back</string>
+    <string name="expense_title">Add Expense</string>
+    <string name="expense_amount">Amount</string>
+    <string name="expense_category">Category</string>
+    <string name="expense_date">Date</string>
+    <string name="expense_description">Description</string>
+    <string name="expense_location">Location</string>
+    <string name="expense_save">Save Expense</string>
 </resources>

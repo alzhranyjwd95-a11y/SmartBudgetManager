@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. الإعدادات -->
+    <item
+        android:id="@+id/menuSettings"
+        android:title="Settings" />
+
+    <!-- 2. عن التطبيق -->
+    <item
+        android:id="@+id/menuAbout"
+        android:title="About" />
+
+    <!-- 3. التقارير -->
+    <item
+        android:id="@+id/menuReports"
+        android:title="Reports" />
+
+    <!-- 4. التنبيهات (تشغيل/إيقاف) -->
+    <item
+        android:id="@+id/menuNotifications"
+        android:title="Notifications"
+        android:checkable="true"
+        android:checked="true" />
+
+    <!-- 5. الوضع الداكن (تشغيل/إيقاف) -->
+    <item
+        android:id="@+id/menuDarkMode"
+        android:title="Dark Mode"
+        android:checkable="true" />
+
+</menu>
