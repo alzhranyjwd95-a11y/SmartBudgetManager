@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="salary_background">#121212</color>
+    <color name="salary_title">#EDE7F3</color>
+    <color name="salary_text">#EDE7F3</color>
+    <color name="salary_muted">#C5BBD4</color>
+    <color name="salary_accent">#D1BCE9</color>
+    <color name="salary_unselected_text">#D1BCE9</color>
+    <color name="salary_period_text">#EDE7F3</color>
+    <color name="salary_remaining">#82C99F</color>
+    <color name="salary_over_budget">#FFB4AB</color>
+    <color name="salary_divider">#514960</color>
+    <color name="salary_income_start">#322642</color>
+    <color name="salary_income_end">#3A2836</color>
+    <color name="salary_allocated_start">#292331</color>
+    <color name="salary_allocated_end">#342934</color>
+    <color name="salary_category_bg">#292331</color>
+</resources>

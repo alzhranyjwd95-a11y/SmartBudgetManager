@@ -221,5 +221,14 @@
             android:layout_marginTop="@dimen/section_spacing"
             android:text="Settings" />
 
+        <!-- زر يفتح شاشة الفئات -->
+        <Button
+            android:id="@+id/btnOpenCategories"
+            style="@style/AppSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="Manage Categories" />
+
     </LinearLayout>
 </ScrollView>

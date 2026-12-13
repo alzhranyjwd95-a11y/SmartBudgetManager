@@ -5,5 +5,20 @@
         <item>USD</item>
         <item>EUR</item>
     </string-array>
+    <string name="expense_invalid_amount">Please enter a valid amount</string>
+    <string name="expense_back">Back</string>
+    <string name="expense_title">Add Expense</string>
+    <string name="expense_amount">Amount</string>
+    <string name="expense_category">Category</string>
+    <string name="expense_date">Date</string>
+    <string name="expense_description">Description</string>
+    <string name="expense_location">Location</string>
+    <string name="expense_save">Save Expense</string>
+    <string name="budget_monthly_income">Monthly Income (SAR)</string>
+    <string name="budget_monthly_income_hint">Enter monthly income</string>
+    <string name="budget_month_year">Budget Month and Year</string>
+    <string name="budget_income_invalid">Enter an income greater than zero.</string>
+    <string name="budget_month">Month</string>
+    <string name="budget_year">Year</string>
     <string name="open_app_bar_menu">Open options menu</string>
 </resources>

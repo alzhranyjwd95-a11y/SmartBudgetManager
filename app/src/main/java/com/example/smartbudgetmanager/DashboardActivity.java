@@ -1,6 +1,5 @@
 package com.example.smartbudgetmanager;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -37,9 +36,12 @@ public class DashboardActivity extends AppCompatActivity {
         btnOpenSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
-                startActivity(intent);
+                NavigationMenu.open(DashboardActivity.this, SettingsActivity.class);
             }
         });
+
+        // زر يفتح شاشة الفئات
+        findViewById(R.id.btnOpenCategories).setOnClickListener(v ->
+                NavigationMenu.open(this, CategoriesActivity.class));
     }
 }

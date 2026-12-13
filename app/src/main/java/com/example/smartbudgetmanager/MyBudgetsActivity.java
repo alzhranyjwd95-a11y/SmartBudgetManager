@@ -83,7 +83,13 @@ public class MyBudgetsActivity extends AppCompatActivity {
                 String category = budget.optString("category", "Other");
                 String period = budget.optString("period", "Monthly");
 
-                addBudgetCard(name, amount, category, period, i);
+                int month = budget.optInt("month", 0);
+                int year = budget.optInt("year", 0);
+                String periodLabel = period;
+                if (month >= 1 && month <= 12 && year >= 1900 && year <= 2200) {
+                    periodLabel += "  •  " + MonthlyBudget.monthLabel(month, year);
+                }
+                addBudgetCard(name, amount, category, periodLabel, i);
             }
 
         } catch (Exception e) {

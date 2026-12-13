@@ -21,7 +21,7 @@ public class NavigationMenu {
         menu.setOrientation(LinearLayout.VERTICAL);
         menu.setPadding(dp(activity, 16), dp(activity, 20),
                 dp(activity, 16), dp(activity, 16));
-        menu.setBackgroundColor(Color.WHITE);
+        menu.setBackgroundColor(activity.getColor(R.color.background));
 
         TextView header = new TextView(activity);
         header.setText("Smart Budget");
@@ -36,6 +36,7 @@ public class NavigationMenu {
                 -1, dp(activity, 85)));
 
         ScrollView scroll = new ScrollView(activity);
+        scroll.setFillViewport(true);
         scroll.addView(menu);
         PopupWindow popup = new PopupWindow(
                 scroll, dp(activity, 280),
@@ -54,8 +55,9 @@ public class NavigationMenu {
         addItem(activity, menu, popup, "📁   My Budgets",
                 MyBudgetsActivity.class);
 
-        addComingSoon(activity, menu, popup,
-                "💰   Salary Distribution");
+        addItem(activity, menu, popup,
+                "💰   Salary Distribution",
+                SalaryDistributionActivity.class);
 
         addItem(activity, menu, popup, "🧾   Expense Recording",
                 ExpenseRecordingActivity.class);
@@ -66,6 +68,9 @@ public class NavigationMenu {
 
         addItem(activity, menu, popup, "⚙️   Settings",
                 SettingsActivity.class);
+
+        addItem(activity, menu, popup, "🗂️   Categories",
+                CategoriesActivity.class);
 
         popup.showAtLocation(
                 activity.getWindow().getDecorView(),
@@ -91,6 +96,7 @@ public class NavigationMenu {
         menu.addView(item);
     }
 
+    // Haneen's navigation helper: reuse an existing destination instead of stacking copies.
     static void open(Activity activity, Class<? extends Activity> destination) {
         if (!destination.isInstance(activity)) {
             Intent intent = new Intent(activity, destination);
@@ -123,7 +129,7 @@ public class NavigationMenu {
         TextView item = new TextView(activity);
         item.setText(title);
         item.setTextSize(16);
-        item.setTextColor(Color.parseColor("#302B36"));
+        item.setTextColor(activity.getColor(R.color.text_primary));
         item.setGravity(Gravity.CENTER_VERTICAL);
         item.setPadding(dp(activity, 12), 0,
                 dp(activity, 12), 0);
