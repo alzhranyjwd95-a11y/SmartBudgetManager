@@ -5,4 +5,5 @@
         <item>USD</item>
         <item>EUR</item>
     </string-array>
+    <string name="open_app_bar_menu">Open options menu</string>
 </resources>

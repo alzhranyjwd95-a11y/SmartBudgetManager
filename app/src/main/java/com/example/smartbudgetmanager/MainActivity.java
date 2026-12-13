@@ -49,6 +49,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnMenu).setOnClickListener(v ->
                 NavigationMenu.show(this, v));
 
+        findViewById(R.id.btnMoreMenu).setOnClickListener(v -> AppBarMenu.show(this, v));
+
         // Notifications
         findViewById(R.id.btnNotifications).setOnClickListener(v ->
                 showMessage("No new notifications"));
