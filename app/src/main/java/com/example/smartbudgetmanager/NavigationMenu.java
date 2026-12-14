@@ -62,6 +62,9 @@ public class NavigationMenu {
         addItem(activity, menu, popup, "🧾   Expense Recording",
                 ExpenseRecordingActivity.class);
 
+        addItem(activity, menu, popup, "📋   Expense History",
+                ExpenseHistoryActivity.class);
+
         // صفحاتي: Dashboard و Settings
         addItem(activity, menu, popup, "📊   Dashboard",
                 DashboardActivity.class);

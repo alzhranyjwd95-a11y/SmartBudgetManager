@@ -573,6 +573,15 @@ public class ExpenseRecordingActivity extends AppCompatActivity {
                                 startDate,
                                 endDate);
 
+                android.util.Log.d(
+                        "EXPENSE_CHECK",
+                        "Category: " + selectedCategory
+                                + ", Total spent: " + totalSpent
+                                + ", Budget: " + budgetAmount
+                                + ", Start: " + startDate
+                                + ", End: " + endDate
+                );
+
                 double remaining = budgetAmount - totalSpent;
 
                 matchingBudgetFound = true;

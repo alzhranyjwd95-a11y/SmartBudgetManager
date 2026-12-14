@@ -49,6 +49,8 @@
             android:name=".MyBudgetsActivity"
             android:exported="false" />
 
+        <activity android:name=".ExpenseHistoryActivity" android:exported="false" />
+
         <activity
             android:name=".ExpenseRecordingActivity"
             android:exported="false"

@@ -12,7 +12,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "SmartBudgetDB";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     private static final String TABLE_INCOME = "income";
     private static final String TABLE_CATEGORIES = "budget_categories";
@@ -350,7 +350,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Store the complete allocation after validation: failed insertion leaves the old plan intact.
     public boolean replaceMonthlyDistribution(int userId, int month, int year, long salary,
-                                               int[] categoryIds, long[] amounts) {
+                                              int[] categoryIds, long[] amounts) {
         if (categoryIds.length != amounts.length || !SalaryMath.canAllocate(salary, amounts)) return false;
         java.util.HashSet<Integer> uniqueIds = new java.util.HashSet<>();
         for (int categoryId : categoryIds) {
@@ -514,4 +514,43 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return total;
     }
+    // Returns the most recent saved expenses for Dashboard.
+    public List<ExpenseRecord> getRecentExpenses(int limit) {
+        List<ExpenseRecord> expenses = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT id, amount, category, date, description, location FROM " + TABLE_EXPENSES +
+                        " ORDER BY date DESC, id DESC LIMIT ?",
+                new String[]{String.valueOf(Math.max(1, limit))})) {
+            while (cursor.moveToNext()) {
+                expenses.add(readExpenseRecord(cursor));
+            }
+        } finally { db.close(); }
+        return expenses;
+    }
+
+    // Returns all saved expenses, newest first, for the history screen.
+    public List<ExpenseRecord> getAllExpenses() {
+        List<ExpenseRecord> expenses = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT id, amount, category, date, description, location FROM " + TABLE_EXPENSES +
+                        " ORDER BY date DESC, id DESC", null)) {
+            while (cursor.moveToNext()) {
+                expenses.add(readExpenseRecord(cursor));
+            }
+        } finally { db.close(); }
+        return expenses;
+    }
+
+    private ExpenseRecord readExpenseRecord(Cursor cursor) {
+        return new ExpenseRecord(
+                cursor.getLong(cursor.getColumnIndexOrThrow("id")),
+                cursor.getDouble(cursor.getColumnIndexOrThrow("amount")),
+                cursor.getString(cursor.getColumnIndexOrThrow("category")),
+                cursor.getString(cursor.getColumnIndexOrThrow("date")),
+                cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                cursor.getString(cursor.getColumnIndexOrThrow("location")));
+    }
+
 }
