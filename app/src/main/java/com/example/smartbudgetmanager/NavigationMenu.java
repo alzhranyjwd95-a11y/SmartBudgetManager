@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ScrollView;
 
 public class NavigationMenu {
 
@@ -34,8 +35,11 @@ public class NavigationMenu {
         menu.addView(header, new LinearLayout.LayoutParams(
                 -1, dp(activity, 85)));
 
+        ScrollView scroll = new ScrollView(activity);
+        scroll.setFillViewport(true);
+        scroll.addView(menu);
         PopupWindow popup = new PopupWindow(
-                menu, dp(activity, 280),
+                scroll, dp(activity, 280),
                 -1, true);
 
         popup.setBackgroundDrawable(new GradientDrawable());
@@ -51,11 +55,15 @@ public class NavigationMenu {
         addItem(activity, menu, popup, "📁   My Budgets",
                 MyBudgetsActivity.class);
 
-        addComingSoon(activity, menu, popup,
-                "💰   Salary Distribution");
+        addItem(activity, menu, popup,
+                "💰   Salary Distribution",
+                SalaryDistributionActivity.class);
 
         addItem(activity, menu, popup, "🧾   Expense Recording",
                 ExpenseRecordingActivity.class);
+
+        addItem(activity, menu, popup, "📋   Expense History",
+                ExpenseHistoryActivity.class);
 
         // صفحاتي: Dashboard و Settings
         addItem(activity, menu, popup, "📊   Dashboard",
@@ -78,20 +86,26 @@ public class NavigationMenu {
             LinearLayout menu,
             PopupWindow popup,
             String title,
-            Class<?> destination) {
+            Class<? extends Activity> destination) {
 
         TextView item = createItem(activity, title);
 
         item.setOnClickListener(v -> {
             popup.dismiss();
 
-            if (!activity.getClass().equals(destination)) {
-                Intent intent = new Intent(activity, destination);
-                activity.startActivity(intent);
-            }
+            open(activity, destination);
         });
 
         menu.addView(item);
+    }
+
+    // Haneen's navigation helper: reuse an existing destination instead of stacking copies.
+    static void open(Activity activity, Class<? extends Activity> destination) {
+        if (!destination.isInstance(activity)) {
+            Intent intent = new Intent(activity, destination);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            activity.startActivity(intent);
+        }
     }
 
     private static void addComingSoon(

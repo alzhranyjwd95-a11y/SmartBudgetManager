@@ -1,5 +1,6 @@
 package com.example.smartbudgetmanager;
-
+import com.google.firebase.auth.UserProfileChangeRequest;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -8,6 +9,8 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,7 +23,8 @@ public class SettingsActivity extends AppCompatActivity {
     EditText etName, etEmail;
     Spinner spCurrency;
     Switch swNotifications, swSensors;
-    Button btnSave;
+    Button btnSave, btnLogout;
+    FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +44,15 @@ public class SettingsActivity extends AppCompatActivity {
         swNotifications = findViewById(R.id.swNotifications);
         swSensors = findViewById(R.id.swSensors);
         btnSave = findViewById(R.id.btnSave);
+        btnLogout = findViewById(R.id.btnLogout);
+        mAuth = FirebaseAuth.getInstance();
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        if (currentUser != null) {
+            etName.setText(currentUser.getDisplayName());
+            etEmail.setText(currentUser.getEmail());
+        }
 
         // القائمة الجانبية
         findViewById(R.id.btnMenu).setOnClickListener(v ->
@@ -86,8 +99,41 @@ public class SettingsActivity extends AppCompatActivity {
                     return;
                 }
 
-                Toast.makeText(SettingsActivity.this, "Saved: " + name + " (" + currency + ")", Toast.LENGTH_SHORT).show();
+                FirebaseUser user = mAuth.getCurrentUser();
+
+                if (user == null) {
+                    Toast.makeText(SettingsActivity.this,
+                            "Please login first", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                UserProfileChangeRequest profileUpdates =
+                        new UserProfileChangeRequest.Builder()
+                                .setDisplayName(name)
+                                .build();
+
+                user.updateProfile(profileUpdates)
+                        .addOnCompleteListener(task -> {
+                            if (task.isSuccessful()) {
+                                Toast.makeText(SettingsActivity.this,
+                                        "Name updated successfully!",
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(SettingsActivity.this,
+                                        "Failed to update name",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
+        });
+        // Logout button
+        btnLogout.setOnClickListener(v -> {
+            mAuth.signOut();
+
+            Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
         });
     }
 }

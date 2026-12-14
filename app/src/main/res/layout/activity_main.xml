@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_alignParentBottom="true"
-        android:background="@color/white"
+        android:background="@color/background"
         android:elevation="4dp"
         android:gravity="center"
         android:orientation="horizontal">
@@ -177,6 +177,7 @@
                     android:layout_centerVertical="true">
 
                     <TextView
+                        android:id="@+id/tvWelcomeUser"
                         style="@style/AppSecondaryText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -189,12 +190,27 @@
                         android:text="Smart Budget" />
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/btnMoreMenu"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="⋮"
+                    android:textColor="@color/primary"
+                    android:textSize="28sp"
+                    android:contentDescription="@string/open_app_bar_menu" />
+
                 <!-- Notifications -->
                 <ImageView
                     android:id="@+id/btnNotifications"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:layout_alignParentEnd="true"
+                    android:layout_toStartOf="@id/btnMoreMenu"
                     android:layout_centerVertical="true"
                     android:background="@drawable/bg_icon_primary"
                     android:foreground="?attr/selectableItemBackground"

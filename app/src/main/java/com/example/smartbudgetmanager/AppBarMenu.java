@@ -1,7 +1,6 @@
 package com.example.smartbudgetmanager;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.view.MenuItem;
 import android.view.View;
@@ -39,8 +38,7 @@ public class AppBarMenu {
                 // 1. Settings
                 if (id == R.id.menuSettings) {
                     if (!(activity instanceof SettingsActivity)) {
-                        Intent intent = new Intent(activity, SettingsActivity.class);
-                        activity.startActivity(intent);
+                        NavigationMenu.open(activity, SettingsActivity.class);
                     } else {
                         Toast.makeText(activity, "You are already in Settings",
                                 Toast.LENGTH_SHORT).show();
@@ -61,8 +59,7 @@ public class AppBarMenu {
 
                 // 3. Reports
                 else if (id == R.id.menuReports) {
-                    Toast.makeText(activity, "Reports: coming soon",
-                            Toast.LENGTH_SHORT).show();
+                    NavigationMenu.open(activity, DashboardActivity.class);
                     return true;
                 }
 

@@ -177,5 +177,13 @@
             android:layout_marginTop="@dimen/section_spacing"
             android:text="Save" />
 
+        <!-- زر تسجيل الخروج -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="Logout" />
+
     </LinearLayout>
 </ScrollView>
