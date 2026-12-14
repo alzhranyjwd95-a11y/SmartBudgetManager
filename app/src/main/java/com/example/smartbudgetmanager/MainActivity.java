@@ -92,6 +92,18 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     protected void onResume() {
         super.onResume();
 
+        // نحدث اسم المستخدم كل ما نرجع للصفحة
+        TextView tvWelcomeUser = findViewById(R.id.tvWelcomeUser);
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser != null) {
+            String userName = currentUser.getDisplayName();
+            if (userName != null && !userName.trim().isEmpty()) {
+                tvWelcomeUser.setText("Welcome back, " + userName + "!");
+            } else {
+                tvWelcomeUser.setText("Welcome back!");
+            }
+        }
+
         if (sensorManager != null && accelerometer != null) {
             sensorManager.registerListener(
                     this,
