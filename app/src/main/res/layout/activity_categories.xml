@@ -108,6 +108,50 @@
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_secondary" />
 
+                <!-- اختيار الأيقونة (ميزة مجموعة 12) -->
+                <TextView
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="Choose Icon" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:scrollbars="none">
+
+                    <!-- هنا تنضاف الأيقونات من الكود -->
+                    <LinearLayout
+                        android:id="@+id/iconsContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <!-- اختيار اللون (ميزة مجموعة 12) -->
+                <TextView
+                    style="@style/AppBodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="Choose Color" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:scrollbars="none">
+
+                    <!-- هنا تنضاف دوائر الألوان من الكود -->
+                    <LinearLayout
+                        android:id="@+id/colorsContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
                 <Button
                     android:id="@+id/btnSaveCategory"
                     style="@style/AppPrimaryButton"

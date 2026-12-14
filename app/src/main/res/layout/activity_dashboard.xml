@@ -66,13 +66,13 @@
             style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/section_spacing">
+            android:layout_marginTop="@dimen/spacing_md">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:padding="@dimen/spacing_md">
 
                 <TextView
                     style="@style/AppSectionTitle"
@@ -85,7 +85,7 @@
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/progress_height"
-                    android:layout_marginTop="@dimen/spacing_md"
+                    android:layout_marginTop="@dimen/spacing_sm"
                     android:max="100"
                     android:progress="60"
                     android:progressTint="@color/primary"
@@ -106,13 +106,13 @@
             style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg">
+            android:layout_marginTop="@dimen/spacing_sm">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:padding="@dimen/spacing_md">
 
                 <TextView
                     style="@style/AppSectionTitle"
@@ -125,21 +125,32 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
-                    android:text="Food - 50 SAR" />
+                    android:id="@+id/tvRecentExpense1"
+                    android:text="No expenses recorded yet." />
 
                 <TextView
                     style="@style/AppBodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="Transportation - 30 SAR" />
+                    android:id="@+id/tvRecentExpense2"
+                    android:text="" />
 
                 <TextView
                     style="@style/AppBodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="Shopping - 120 SAR" />
+                    android:id="@+id/tvRecentExpense3"
+                    android:text="" />
+
+                <Button
+                    android:id="@+id/btnViewAllExpenses"
+                    style="@style/AppSecondaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="View All Expenses" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -148,13 +159,13 @@
             style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg">
+            android:layout_marginTop="@dimen/spacing_sm">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:padding="@dimen/spacing_md">
 
                 <TextView
                     style="@style/AppSectionTitle"
@@ -167,7 +178,7 @@
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/progress_height"
-                    android:layout_marginTop="@dimen/spacing_md"
+                    android:layout_marginTop="@dimen/spacing_sm"
                     android:max="100"
                     android:progress="40"
                     android:progressTint="@color/income_green"
@@ -187,13 +198,13 @@
             style="@style/AppWhiteCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg">
+            android:layout_marginTop="@dimen/spacing_sm">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:padding="@dimen/spacing_md">
 
                 <TextView
                     style="@style/AppSectionTitle"
@@ -212,23 +223,60 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- 5. الفئات بأيقوناتها وألوانها -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AppWhiteCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md">
+
+                <TextView
+                    style="@style/AppSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="My Categories" />
+
+                <TextView
+                    android:id="@+id/tvNoDashboardCategories"
+                    style="@style/AppSecondaryText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="No categories yet. Tap Manage Categories to add one." />
+
+                <LinearLayout
+                    android:id="@+id/dashboardCategoriesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:orientation="vertical" />
+
+                <!-- زر يفتح شاشة الفئات -->
+                <Button
+                    android:id="@+id/btnOpenCategories"
+                    style="@style/AppSecondaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="Manage Categories" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- زر يفتح الإعدادات -->
         <Button
             android:id="@+id/btnOpenSettings"
             style="@style/AppPrimaryButton"
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/section_spacing"
-            android:text="Settings" />
-
-        <!-- زر يفتح شاشة الفئات -->
-        <Button
-            android:id="@+id/btnOpenCategories"
-            style="@style/AppSecondaryButton"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
             android:layout_marginTop="@dimen/spacing_md"
-            android:text="Manage Categories" />
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:text="Settings" />
 
     </LinearLayout>
 </ScrollView>
